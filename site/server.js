@@ -83,6 +83,15 @@ function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<':
 
 function serveStatic(req, res) {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  // Sondaki eğik çizgi ve büyük harf sayfayı bozmasın: /robot/ ve /Robot da /robot gibi açılır.
+  // Sayfayı o adreste sunmak yerine doğru adrese yönlendirir, yoksa sayfanın stil ve resim yolları bozulur.
+  let duz = p.length > 1 ? (p.replace(/\/+$/, '') || '/') : p;
+  if (!path.extname(duz)) duz = duz.toLowerCase();
+  // Yalnız sitenin kendi düz yollarına yönlendirir; çift eğik çizgi ya da ters çizgi içeren adres başka siteye gönderemez.
+  if (duz !== p && /^\/[a-z0-9._\-]+(\/[a-z0-9._\-]+)*$/.test(duz)) {
+    res.writeHead(302, { Location: encodeURI(duz) + (new URL(req.url, 'http://x').search || '') });
+    return res.end();
+  }
   // /nasdaq, /facebook ve /tiktok aynı sayfayı, kişinin geldiği hesaba göre gösterir
   if (p === '/' || /^\/(nasdaq|facebook|tiktok)\/?$/i.test(p)) p = '/index.html';
   if (!path.extname(p)) p += '.html'; // /hakkimda → hakkimda.html
