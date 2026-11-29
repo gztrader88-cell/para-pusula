@@ -58,6 +58,12 @@
   .kart p { margin: 0; color: var(--ink-2); font-size: 15px; }
   .kart .hesap { color: var(--ink-3); font-size: 14px; margin-top: 4px; }
   .govde { flex: 1; min-width: 0; }
+  /* Kartın hemen altında duran ikinci bağlantı (projenin Instagram hesabı) */
+  .kart.bagli { margin-bottom: 2px; }
+  .altbag { display: block; margin: 0 4px 14px; padding: 8px 14px; font-size: 14px; color: var(--ink-3); border-radius: 10px; }
+  .altbag:hover, .altbag:focus-visible { color: var(--accent); outline: none; }
+  .yakinda { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px;
+    font-family: var(--body, inherit); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
   .ok { flex: none; width: 20px; height: 20px; color: var(--ink-3); }
   .rozet {
     flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
@@ -171,9 +177,19 @@
     <svg class="ok" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg>
   </a>
 
-  <div class="baslik">Diğer çalışmam</div>
+  <div class="baslik">Diğer çalışmalarım</div>
 
-  <a class="kart" id="kart-transis" href="https://transistrade.com/" target="_blank" rel="noopener">
+  <a class="kart bagli" id="kart-rovest" href="https://rovest.app/tr" target="_blank" rel="noopener">
+    <div class="govde">
+      <h2>Rovest <span class="yakinda">Yakında</span></h2>
+      <p>Kurucu ortağı olduğum uygulama. ABD borsasında sade grafikler ve anlaşılır göstergelerle rehberlik eder.</p>
+      <div class="hesap">rovest.app</div>
+    </div>
+    <svg class="ok" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg>
+  </a>
+  <a class="altbag" id="bag-rovest-ig" href="https://www.instagram.com/rovestapp/" target="_blank" rel="noopener">Instagram · @rovestapp</a>
+
+  <a class="kart bagli" id="kart-transis" href="https://transistrade.com/" target="_blank" rel="noopener">
     <div class="govde">
       <h2>TransisTrade</h2>
       <p>Kurucu ortağı olduğum yazılım. TradingView'de kurduğunuz alarmı MetaTrader 5 hesabınıza otomatik olarak iletir.</p>
@@ -181,6 +197,7 @@
     </div>
     <svg class="ok" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg>
   </a>
+  <a class="altbag" id="bag-transis-ig" href="https://www.instagram.com/transistrade/" target="_blank" rel="noopener">Instagram · @transistrade</a>
 
   <footer>
     <p>Bu sayfadaki ve videolardaki içerikler yatırım tavsiyesi değildir.</p>
@@ -324,7 +341,7 @@
     // Robot sayfası, kişinin hangi hesaptan geldiğini bilsin diye giriş adı bağlantıya eklenir.
     var robot = document.getElementById("kart-robot");
     if (robot && yol) robot.href = "/robot?k=" + giris;
-    [["kart-robot", "robot"], ["abone", "abone"], ["ios", "ios"], ["android", "android"], ["kart-bist", "bist"], ["kart-abd", "abd"], ["kart-transis", "transis"], ["kart-tiktok", "tiktok"], ["kart-facebook", "facebook"]].forEach(function (c) {
+    [["kart-robot", "robot"], ["abone", "abone"], ["ios", "ios"], ["android", "android"], ["kart-bist", "bist"], ["kart-abd", "abd"], ["kart-transis", "transis"], ["bag-transis-ig", "transis"], ["kart-rovest", "rovest"], ["bag-rovest-ig", "rovest"], ["kart-tiktok", "tiktok"], ["kart-facebook", "facebook"]].forEach(function (c) {
       var el = document.getElementById(c[0]);
       if (el && el.tagName === "A" && el.getAttribute("href")) el.addEventListener("click", function () { birKez(c[1]); });
     });
